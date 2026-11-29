@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.6.0.1-backpatch-00001
+baseline: v2.6.0+backpatch.baseline
+fixes:
+  - cve: CVE-2023-51074
+    upstream_fix_url: https://github.com/json-path/JsonPath/commit/71a09c1193726c010917f1157ecbb069ad6c3e3b
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-51074
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-JsonPath/commit/a239e50
+    basis: backport
+    artifacts:
+      - com.jayway.jsonpath:json-path
+    note: New in this release; ported onto 2.6.0; fixed at 2.6.0.1-backpatch-00001 (backpatch-JsonPath@a239e50).
+tests:
+  commit: a239e50ceea22ad0520955993a0244135659b523
+  command: ./gradlew --no-daemon --no-build-cache --continue test (the tag's Gradle 5.6.2 wrapper, both modules; the report decides)
+  runtime: OpenJDK 1.8.0_382 (Zulu), Gradle 5.6.2 wrapper of the repository
+  report: json-path-2.6.0.1-backpatch-00001-tests.zip
+  report_sha256: d1d73465d3720cae7027bf386d82de6ade3f6b61d653b5fb7331d2d94df1669d
+  result: pass
+  note: 843 tests at the patch commit, 13 of them skipped by the suite, 0 failed, 0 errors.
